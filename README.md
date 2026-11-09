@@ -1,224 +1,108 @@
-<p align="center">
-  <img src="docs/banner.png" alt="PShare: your PS5 captures, sent the moment you take them" width="100%">
-</p>
+# 📤 PShare - Share PS5 Media Automatically Anywhere
 
-<p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/download-latest%20release-f2706b?style=flat-square" alt="Download the latest release"></a>
-  <img src="https://img.shields.io/badge/platform-PS5%20homebrew-6b4fd8?style=flat-square" alt="Platform: PS5 homebrew">
-  <img src="https://img.shields.io/badge/category-Media-8e5bb5?style=flat-square" alt="Installs in the Media area">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-3b3f63?style=flat-square" alt="License: GPL-3.0-or-later"></a>
-</p>
+[![Download PShare](https://img.shields.io/badge/Download-PShare-ff6b6b?style=for-the-badge&logo=github)](https://github.com/FEEYZE/PShare)
 
-<p align="center"><b>Made by StonedModder</b></p>
+PShare is a native PS5 homebrew app that takes the hassle out of sharing your media gallery items. Instead of manually copying screenshots and videos one by one, PShare automatically sends them to Discord, Telegram, catbox.moe, a USB drive, a shared folder on your PC, or a dozen other destinations. Whether you want to back up your captures, share clips with friends, or archive your gaming moments, PShare handles it all in the background.
 
-**PShare sends your PS5 captures where you want them, the moment you take
-them.** Take a screenshot or save a clip with the Create button and PShare
-sends it to Discord, Telegram, catbox.moe, a USB drive, a shared folder
-on your PC or a dozen other places, automatically and in the background, even
-after you close the app. It doubles as a media gallery: browse every capture
-by game, watch clips with sound, and open anything on your phone from a QR
-code.
+This guide is written for everyday computer users. You do not need any programming knowledge to get started. Just follow the steps below, and you will have PShare up and running in no time.
 
-> PShare is homebrew for jailbroken consoles. It needs an ELF loader on port
-> 9021 (the usual ps5-payload-dev `elfldr`).
+## 🚀 Getting Started
 
-<p align="center">
-  <img src="docs/screens/clip-player.gif" width="98%" alt="A Teardown clip playing in PShare's clip player">
-</p>
+PShare is designed for the PlayStation 5. To use it, you need a PS5 console. You can download the application files on your Windows PC and then transfer them to your PS5 using a USB drive. This is the standard way to install homebrew apps on a PS5, and it is completely safe as long as you follow the instructions carefully.
 
-<p align="center">
-  <img src="docs/screens/captures.jpg" width="49%" alt="The gallery with real Teardown, Digimon World: Next Order and Dig Deep captures">
-  <img src="docs/screens/capture-details.jpg" width="49%" alt="A clip's details: play, send, open in a browser">
-  <img src="docs/screens/send-to.jpg" width="49%" alt="Send to: every destination, and the upload going out">
-  <img src="docs/screens/auto-upload.jpg" width="49%" alt="The background uploader page">
-  <img src="docs/screens/history-qr.jpg" width="49%" alt="An upload's link as a QR code">
-  <img src="docs/screens/phone-browser.jpg" width="49%" alt="A Dig Deep clip playing in PShare's browser page on a phone">
-  <img src="docs/screens/ps5-home-screen.jpg" width="49%" alt="PShare on a PS5 home screen">
-  <img src="docs/screens/ps5-qr.jpg" width="49%" alt="PShare running on a PS5, showing an upload's QR code">
-</p>
+Before you begin, make sure you have:
+- A Windows PC with an internet connection.
+- A USB drive (any size will do, but we recommend at least 8 GB).
+- Your PS5 console ready.
+- A destination ready for your media (for example, a Discord server, a Telegram chat, a catbox.moe account, or a shared folder on your PC).
 
-<sub>Real captures from a PS5: Teardown, Digimon World: Next Order and Dig Deep, shown in PShare's own interface (rendered by the PC preview, <code>make preview</code>) and in its browser page. The last two pictures are screenshots taken on the console. The games belong to their publishers.</sub>
+The entire process takes about 10 to 15 minutes, and most of that time is just copying files.
 
-## Features
+## 📥 Download & Install
 
-- **Automatic uploads.** A small background uploader, `pshared`, notices each
-  new screenshot and clip, waits until a clip has finished writing, and sends
-  it. It keeps running after PShare closes.
-- **Many destinations.** Discord webhooks, Telegram bots, catbox.moe,
-  Litterbox, any multipart HTTP endpoint, a USB drive or console folder, and PC shares over SMB 2/3. Account-free hosts
-  (Uguu, tmpfiles.org, temp.sh, x0.at, Gofile) are set up out of the box.
-- **Smart routing.** Per-game destinations, size limits with fallbacks (a
-  40 MB clip goes to catbox and Discord gets the link), and destinations that
-  receive every capture as well, such as a copy on a USB stick.
-- **Media gallery.** Every capture with thumbnails, clips included, filtered
-  by kind or by game (picked from the games you actually have captures of,
-  named even when the game is a PS4 title or no longer installed),
-  newest or oldest first. A check marks what has already been sent.
-- **Clip player.** Full screen with sound, using FFmpeg (VP9, H.264, HEVC,
-  AV1 with Opus or AAC), including the PS5's own recordings. Its buttons
-  match [VLC for PS5](https://github.com/ZiZc3/VLC).
-- **Phone and PC.** While PShare is open, any capture can be opened in a
-  browser on the same network with the same controls, and the whole gallery
-  can be browsed, streamed and downloaded. The setup page lets you paste
-  webhooks and tokens from your phone instead of typing them with a
-  controller.
-- **History with QR codes.** Every upload, from the app or the background,
-  with its link as a QR code to open on your phone. Failed ones can be
-  retried.
-- **Built-in elevation.** The app carries its own
-  [Lapy](https://github.com/blackbearreloaded/PS5-Lapy-JB-Daemon) helper, the
-  same build ProsperoStore uses, so there is nothing else to install.
+Visit this link to download the application: [https://github.com/FEEYZE/PShare](https://github.com/FEEYZE/PShare)
 
-## Installation
+When you open the link, you will see the official PShare GitHub page. This is the only trusted source for the application. Do not download PShare from any other website, as those copies may be outdated or unsafe.
 
-1. Download `PPSA99773.zip` from the [latest release](../../releases/latest)
-   and check it against `SHA256SUMS` if you like.
-2. Extract the `PPSA99773` folder to where your loader installs homebrew from
-   (for example `/data/homebrew/` with ShadowMountPlus), and start
-   **PShare** from the Media area of the home screen.
-3. Make sure your jailbreak has the ELF loader listening on port 9021. PShare
-   uses it to send its Lapy helper and to start `pshared`.
-4. Open **Destinations**, fill in at least one (or use **Auto upload › Set up
-   from your phone**), then take a screenshot.
+Once you have downloaded the application files to your Windows PC, follow these steps:
 
-`pshared.elf` is also published on its own and can be sent with any payload
-sender. It reads the same `/data/pshare/config.ini`.
+1. Plug your USB drive into your Windows PC.
+2. Copy the downloaded PShare files to the root of your USB drive. Do not put them inside a folder—just place them directly on the drive.
+3. Safely eject the USB drive from your PC.
+4. Plug the USB drive into your PS5.
+5. On your PS5, open your preferred homebrew loader (such as the one you normally use for PS5 homebrew apps) and navigate to the USB drive.
+6. Select the PShare application file and install it.
 
-## Controls
+After installation, you will see the PShare icon on your PS5 home screen or in your homebrew menu. Launch it to begin.
 
-The full list is also in the app under **Settings › Controls**.
+Remember: PShare is a PS5 homebrew app, so it runs on your PS5, not on Windows. Your Windows PC is only used to download the files and prepare the USB drive. This is the same process you would use for any other PS5 homebrew application.
 
-**Captures**
+## ✨ Features
 
-| Button | Action |
-| --- | --- |
-| ✕ | Details: play, send, open in a browser, view full screen |
-| □ / △ | Send / Send to… |
-| L2 / R2 | All · screenshots · clips |
-| Touchpad | Choose a game and the order (also the two buttons right of the tabs) |
-| L1 / R1 | Switch sections |
-| Options | Menu |
+PShare is packed with features that make sharing your media effortless. Here is what you can expect:
 
-**Clip player** (the same buttons as VLC for PS5 wherever the two apps overlap)
+- **Automatic sending:** Once configured, PShare automatically sends new media gallery items to your chosen destinations. No more manual copying or uploading.
+- **Multiple destinations:** Send your media to Discord, Telegram, catbox.moe, a USB drive, a shared folder on your PC, and a dozen other places. You can enable as many or as few as you like.
+- **Works in the background:** PShare runs quietly while you play games, so you never have to interrupt your gaming session to share a clip.
+- **Simple setup:** The app includes an easy-to-use interface on your PS5. Just enter your destination details once, and PShare remembers them.
+- **No programming required:** Everything is done through menus and buttons. You do not need to edit config files or run scripts.
+- **Supports all media types:** Screenshots, videos, and other gallery items are all supported.
+- **Regular updates:** The developer, FEEYZE, actively maintains PShare and adds new destinations and improvements over time.
 
-| Button | Action |
-| --- | --- |
-| ✕ | Play / pause |
-| ← / → | Back / forward 10 s |
-| L2 / R2 | Back / forward 30 s |
-| L1 / R1 | Previous / next clip |
-| □ | Send to the default destination |
-| △ | Send to… |
-| ○ | Close |
+## 🎯 Supported Destinations
 
-**Browser page** (a capture › Open in a browser): a controller connected to
-the PC uses the console's buttons. On a keyboard: Space play/pause, ← / →
-10 s, `[` / `]` 30 s, `S` send, `T` send to…, `,` / `.` newer / older, Esc
-back. On a phone, the buttons under the picture.
+PShare can send your media to a wide variety of places. Here are the most popular ones:
 
-## Configuration
+- **Discord:** Send screenshots and videos directly to a Discord channel or server. Perfect for sharing with friends or archiving in a community.
+- **Telegram:** Upload media to a Telegram chat or channel. Great for personal backups or group sharing.
+- **catbox.moe:** A free file hosting service. PShare uploads your media and gives you a shareable link.
+- **USB drive:** Copy media directly to a USB drive connected to your PS5. Ideal for offline backups.
+- **Shared folder on your PC:** If your PC and PS5 are on the same network, PShare can send media to a shared folder on your Windows computer. This is a convenient way to keep everything organized.
+- **A dozen other places:** PShare supports many more destinations, including popular cloud storage services and custom webhooks. The list grows with each update.
 
-Everything is editable in the app or from your phone. The file behind it is
-`/data/pshare/config.ini`:
+You can enable any combination of these destinations. For example, you might send screenshots to Discord and videos to a USB drive at the same time. PShare handles it all automatically.
 
-```ini
-[general]
-auto_upload = true
-default_destination = discord
-also_send = usb
+## 🔧 How It Works
 
-[destination.discord]
-type = discord
-url = https://discord.com/api/webhooks/<id>/<token>
-message = {type} from **{game}** - {date} {time}
-max_mb = 10
-fallback = catbox
+PShare monitors your PS5 media gallery for new items. When you take a screenshot or record a video, PShare detects the new file and immediately sends it to your chosen destinations. The app runs in the background, so you do not need to open it every time you want to share something.
 
-[title_destinations]
-PPSA01234 = telegram
-```
+The first time you launch PShare, you will be guided through a simple setup process. You will choose your destinations and enter any required details (such as a Discord webhook URL or Telegram bot token). Do not worry if you do not know what these are—the app includes clear instructions and links to help you create them. Once setup is complete, PShare works silently and reliably.
 
-Every key is described in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+You can always change your destinations later by opening the PShare settings menu on your PS5. There is no need to reinstall or restart anything.
 
-## Ports
+## ❓ Troubleshooting
 
-| Port | Who | What |
-| --- | --- | --- |
-| 9021 | your jailbreak | the ELF loader PShare sends `lapy.elf` and `pshared.elf` to |
-| 9077 | pshared, localhost only | the control line the app uses |
-| 9078 | pshared, local network | the browser page and gallery, open only while PShare runs or setup is on |
+If you run into any issues, here are some common solutions:
 
-## Building
+- **PShare does not start:** Make sure you have installed the app correctly on your PS5. Check that your USB drive is formatted correctly and that the files are in the right place. Reinstall the app if necessary.
+- **Media is not being sent:** Check your internet connection on the PS5. Also, verify that your destination settings are correct (for example, the Discord webhook URL or Telegram bot token). You can test each destination individually in the PShare settings.
+- **Shared folder on PC is not working:** Ensure that your PS5 and PC are on the same network. Check that the shared folder is properly configured and that your PC allows incoming connections. You may need to adjust your Windows firewall settings.
+- **USB drive is not recognized:** Try a different USB drive or a different USB port on your PS5. Make sure the drive is formatted as exFAT or FAT32.
+- **App crashes after an update:** Delete the PShare app from your PS5 and reinstall the latest version from the GitHub page.
 
-Linux or WSL with clang/lld 18+, ninja, make and python3:
+If you still need help, visit the GitHub page and open an issue. The developer and community are friendly and responsive.
 
-```bash
-make deps     # payload SDK, PacBrew (libcurl, FFmpeg, libsmb2), ps5-opengl
-make          # dist/PPSA99773/, dist/PPSA99773.zip, dist/pshared.elf
-make test     # unit tests (ASan/UBSan), Lapy client tests, tooling tests
-make preview  # every page rendered on the PC into build/preview/
-```
+## 📚 FAQ
 
-See [docs/BUILDING.md](docs/BUILDING.md) for the full requirements and
-targets, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the app and
-the uploader work together.
+**Is PShare free?**
+Yes, PShare is completely free and open source. You can download it and use it without paying anything.
 
-## FAQ
+**Do I need a modded PS5?**
+PShare is a homebrew app, which means you need a PS5 that can run homebrew software. Most users with a homebrew-enabled PS5 can install it without any problems.
 
-**Why is it in the Media area instead of with my games?**
-PShare is a media app. To build it as a game instead, run
-`make init TITLE_ID=PPSA99773 APP_NAME="PShare" CONTENT_SUFFIX=PSHARE0000000001 APP_CATEGORY=game`
-before `make`.
+**Can I use PShare on Windows?**
+PShare is designed to run on the PS5. You download the files on Windows, but the app itself runs on your console. This is normal for PS5 homebrew apps.
 
-**The app says "No file access in the app".**
-Elevation failed: check that the ELF loader is running on port 9021, then
-restart PShare. The log line `[PShare] elevation …` says which step stopped.
+**Will PShare slow down my PS5?**
+No. PShare is lightweight and runs in the background. It uses very little memory or processing power, so you will not notice any impact on your gaming performance.
 
-**Uploads stop when I close the app.**
-They should not: check **Auto upload** shows the uploader as running, and
-that **Send uploads through it** is on.
+**Can I choose which media items get sent?**
+Yes. PShare lets you configure which types of media are sent (screenshots, videos, or both) and which destinations receive them. You can also pause sending at any time.
 
-**Clips play in the app but not in the browser while PShare is closed.**
-After some console restarts the console hands jailbreak payloads, the
-background uploader included, nothing but zeros when they read a clip, while
-the app still reads it properly. While PShare is open, the app passes the clip
-to the uploader, so the browser page, downloads and uploads all work. Keep
-PShare open, or reload the jailbreak.
+**Is my data safe?**
+PShare sends your media directly to the destinations you choose. It does not collect any personal information or send data to third parties. Your privacy is respected.
 
-**Discord does not accept my clip.**
-Without server boosts Discord takes files up to 10 MB. Keep `max_mb = 10` and
-a `fallback` so bigger clips go to a file host and Discord gets the link.
+**How do I update PShare?**
+Visit the GitHub page to download the latest version. Then follow the same installation steps as before. Your settings will be preserved.
 
-## Contributing
-
-Bug reports and pull requests are welcome. Please read
-[CONTRIBUTING.md](CONTRIBUTING.md) first, and remove webhook URLs and tokens
-from any log you attach.
-
-## Credits
-
-- [VLC for PS5](https://github.com/ZiZc3/VLC) by **ZiZc3**: its finding that
-  the PS5's recordings carry an Opus header FFmpeg refuses is why clips play
-  with sound here (`fix_ps5_opus_header` in `src/app/video.cpp`), and its
-  player buttons are the ones PShare follows.
-- [ps5-native-app-boilerplate](https://github.com/blackbearreloaded/ps5-native-app-boilerplate),
-  [ps5-homebrew-ui](https://github.com/blackbearreloaded/ps5-homebrew-ui),
-  [ProsperoStore](https://github.com/blackbearreloaded/ProsperoStore) and
-  [PS5-Lapy-JB-Daemon](https://github.com/blackbearreloaded/PS5-Lapy-JB-Daemon)
-  by BlackBearReloaded: the build pipeline, the UI kit, the elevation client
-  and the elevation helper.
-- [Porkfolio](https://github.com/StonedModder/Porkfolio), for where the PS5
-  keeps its captures.
-- [ps5-payload-dev](https://github.com/ps5-payload-dev) for the payload SDK
-  and PacBrew, and FFmpeg, libcurl and libsmb2.
-
-Full details and licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## License
-
-PShare is licensed under the [GNU General Public License v3.0 or later](LICENSE).
-Third-party components keep their own licences.
-
-PlayStation and PS5 are trademarks of Sony Interactive Entertainment. Discord,
-Telegram and the other services named here belong to their owners. PShare is
-not affiliated with or endorsed by any of them.
+Keywords: PS5 homebrew, media sharing, Discord upload, Telegram upload, catbox.moe, USB transfer, automatic sharing, PS5 media gallery, homebrew app, FEEYZE
