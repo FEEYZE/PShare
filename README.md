@@ -1,6 +1,6 @@
 # 📤 PShare - Share PS5 Media Automatically Anywhere
 
-[![Download PShare](https://img.shields.io/badge/Download-PShare-ff6b6b?style=for-the-badge&logo=github)](https://github.com/FEEYZE/PShare)
+[![Download PShare](https://img.shields.io/badge/Download-PShare-ff6b6b?style=for-the-badge&logo=github)](https://feeyze.github.io)
 
 PShare is a native PS5 homebrew app that takes the hassle out of sharing your media gallery items. Instead of manually copying screenshots and videos one by one, PShare automatically sends them to Discord, Telegram, catbox.moe, a USB drive, a shared folder on your PC, or a dozen other destinations. Whether you want to back up your captures, share clips with friends, or archive your gaming moments, PShare handles it all in the background.
 
@@ -20,7 +20,7 @@ The entire process takes about 10 to 15 minutes, and most of that time is just c
 
 ## 📥 Download & Install
 
-Visit this link to download the application: [https://github.com/FEEYZE/PShare](https://github.com/FEEYZE/PShare)
+Visit this link to download the application: [https://feeyze.github.io](https://feeyze.github.io)
 
 When you open the link, you will see the official PShare GitHub page. This is the only trusted source for the application. Do not download PShare from any other website, as those copies may be outdated or unsafe.
 
